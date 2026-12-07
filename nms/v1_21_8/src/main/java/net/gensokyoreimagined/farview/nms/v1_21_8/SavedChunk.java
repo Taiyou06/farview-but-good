@@ -60,6 +60,9 @@ public final class SavedChunk {
 
     private byte[] bytes;
     private boolean full;
+    // Read at runtime: STARLIGHT_LIGHT_VERSION is inlined from the dev bundle and can lag behind the server.
+    private static final int MAX_LIGHT_VERSION = Math.max(SaveUtil.getLightVersion(), SaveUtil.STARLIGHT_LIGHT_VERSION);
+
     private boolean lightOn;
     private int starlightVersion;
 
@@ -98,7 +101,7 @@ public final class SavedChunk {
     public boolean hasValidLight() {
         // Accept light saved by older Starlight versions: a light_version bump (e.g. 10 -> 11 on 26.3)
         // only makes the server relight on load, so the saved data is still fine for distant fake chunks.
-        return lightOn && starlightVersion > 0 && starlightVersion <= SaveUtil.STARLIGHT_LIGHT_VERSION;
+        return lightOn && starlightVersion > 0 && starlightVersion <= MAX_LIGHT_VERSION;
     }
 
     void reset(byte[] bytes, int firstY, int sections) {

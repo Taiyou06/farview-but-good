@@ -96,7 +96,9 @@ public final class SavedChunk {
     }
 
     public boolean hasValidLight() {
-        return lightOn && starlightVersion == SaveUtil.STARLIGHT_LIGHT_VERSION;
+        // Accept light saved by older Starlight versions: a light_version bump (e.g. 10 -> 11 on 26.3)
+        // only makes the server relight on load, so the saved data is still fine for distant fake chunks.
+        return lightOn && starlightVersion > 0 && starlightVersion <= SaveUtil.STARLIGHT_LIGHT_VERSION;
     }
 
     void reset(byte[] bytes, int firstY, int sections) {

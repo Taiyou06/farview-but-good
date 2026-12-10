@@ -96,7 +96,7 @@ public final class SavedChunk {
     }
 
     public boolean hasValidLight() {
-        return lightOn && starlightVersion == SaveUtil.STARLIGHT_LIGHT_VERSION;
+        return lightOn && starlightVersion >= SaveUtil.STARLIGHT_LIGHT_VERSION;
     }
 
     void reset(byte[] bytes, int firstY, int sections) {

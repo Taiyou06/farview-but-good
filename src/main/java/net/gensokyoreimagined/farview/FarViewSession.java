@@ -80,7 +80,6 @@ final class FarViewSession implements SessionHooks {
 
     private int centerX;
     private int centerZ;
-    private boolean centerKnown;
     private boolean needsRebuild;
 
     FarViewSession(Player player, Channel channel, FarViewPlugin plugin,
@@ -97,6 +96,8 @@ final class FarViewSession implements SessionHooks {
         this.eyeX = eye.getX();
         this.eyeY = eye.getY();
         this.eyeZ = eye.getZ();
+        this.centerX = eye.getBlockX() >> 4;
+        this.centerZ = eye.getBlockZ() >> 4;
     }
 
     NamespacedKey dimension() { return dimension; }
@@ -150,10 +151,9 @@ final class FarViewSession implements SessionHooks {
     }
 
     public void onCenter(int chunkX, int chunkZ) {
-        if (centerKnown && outsideRing(chunkX, chunkZ)) resetTracking();
+        if (outsideRing(chunkX, chunkZ)) resetTracking();
         centerX = chunkX;
         centerZ = chunkZ;
-        centerKnown = true;
         needsRebuild = true;
     }
 
@@ -175,7 +175,7 @@ final class FarViewSession implements SessionHooks {
     public boolean onForget(int chunkX, int chunkZ) {
         long key = Chunk.getChunkKey(chunkX, chunkZ);
         serverChunks.remove(key);
-        if (!active || !centerKnown) return false;
+        if (!active) return false;
         if (outsideRing(chunkX, chunkZ)) {
             attempted.remove(key);
             return false;
@@ -198,7 +198,7 @@ final class FarViewSession implements SessionHooks {
     public void pump(FarViewSettings settings, boolean underGlobalCap) {
         quality.tick(settings.rate(), autoRate, rateCapKbps);
 
-        if (!active || !centerKnown) return;
+        if (!active) return;
         culling = settings.sectionCulling();
 
         if (needsRebuild) rebuild();

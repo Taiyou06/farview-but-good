@@ -91,7 +91,8 @@ public final class FarViewPlugin extends JavaPlugin {
         "1.21.11", "v1_21_11",
         "26.1", "v26_1", "26.1.1", "v26_1", "26.1.2", "v26_1",
         "26.2", "v26_2",
-        "26.3", "v26_3");
+        "26.3", "v26_3",
+        "26.4", "v26_4", "26.4.1", "v26_4");
 
     private static FarViewNms loadNms() {
         String version = Bukkit.getMinecraftVersion();

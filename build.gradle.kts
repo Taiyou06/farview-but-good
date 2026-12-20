@@ -31,6 +31,7 @@ dependencies {
     implementation(project(":nms:v26_1"))
     implementation(project(":nms:v26_2"))
     implementation(project(":nms:v26_3"))
+    implementation(project(":nms:v26_4"))
     implementation(libs.configurate.hocon)
     implementation(libs.caffeine)
     compileOnly(libs.mythic) { isTransitive = false }
@@ -103,7 +104,7 @@ tasks {
         jvmArgs("-Xms2G", "-Xmx2G", "-Dcom.mojang.eula.agree=true")
     }
 
-    for ((task, version) in mapOf("runServer262" to "26.2", "runServer261" to "26.1.2",
+    for ((task, version) in mapOf("runServer263" to "26.3", "runServer262" to "26.2", "runServer261" to "26.1.2",
             "runServer12111" to "1.21.11", "runServer1218" to "1.21.8")) {
         register<RunServer>(task) {
             minecraftVersion(version)

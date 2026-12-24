@@ -95,7 +95,7 @@ final class WorldRegionSource implements ChunkSource {
             };
             int end = section.blockPaletteFrom() + section.blockPaletteCount();
             for (int i = section.blockPaletteFrom(); i < end; i++) {
-                if (hiddenBlocks.contains(palette[i].getBlock())) palette[i] = stone;
+                if (!palette[i].isAir() && hiddenBlocks.contains(palette[i].getBlock())) palette[i] = stone;
             }
         }
     }
